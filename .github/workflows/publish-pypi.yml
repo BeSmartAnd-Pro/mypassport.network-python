@@ -1,0 +1,35 @@
+name: Publish to PyPI
+
+# A pypi/vX.Y.Z tag publishes the assets from GitHub Release vX.Y.Z.
+on:
+  push:
+    tags: ['pypi/v*']
+
+permissions: {}
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/project/mypassport.network-client/
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Download GitHub Release artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          release_tag="${GITHUB_REF_NAME#pypi/}"
+          version="${release_tag#v}"
+          wheel="mypassport_network_client-${version}-py3-none-any.whl"
+          sdist="mypassport_network_client-${version}.tar.gz"
+          gh release download "$release_tag" --repo "$GITHUB_REPOSITORY" --dir dist \
+            --pattern "$wheel" --pattern "$sdist"
+          test -s "dist/$wheel"
+          test -s "dist/$sdist"
+      - name: Publish distributions
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
