@@ -31,5 +31,30 @@ jobs:
             --pattern "$wheel" --pattern "$sdist"
           test -s "dist/$wheel"
           test -s "dist/$sdist"
-      - name: Publish distributions
-        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: '3.14'
+      - run: python -m pip install pypi-attestations==0.0.32 sigstore==4.6.0 twine==7.0.0
+      - run: python -m twine check --strict dist/*.whl dist/*.tar.gz
+      - name: Sign each distribution
+        shell: bash
+        run: |
+          set -euo pipefail
+          log=$(mktemp)
+          for distribution in dist/*.tar.gz dist/*.whl; do
+            for delay in 5 10 20 0; do
+              if python -m pypi_attestations sign "$distribution" >"$log" 2>&1; then
+                cat "$log"
+                break
+              fi
+              cat "$log"
+              if [[ "$delay" == 0 ]] || ! grep -Eq 'RekorClientError: (500|502|503|504):' "$log"; then
+                exit 1
+              fi
+              echo "Rekor returned a server error for $distribution. Retrying in ${delay}s."
+              sleep "$delay"
+            done
+            test -s "$distribution.publish.attestation"
+          done
+      - name: Publish distributions with attestations
+        run: python -m twine upload --non-interactive --attestations dist/*
