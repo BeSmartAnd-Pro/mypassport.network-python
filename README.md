@@ -5,7 +5,7 @@
 Wymaga Pythona 3.11 lub nowszego.
 
 ```sh
-python -m pip install mypassport.network-client
+python -m pip install https://github.com/BeSmartAnd-Pro/mypassport.network-python/releases/download/v0.1.0/mypassport_network_client-0.1.0-py3-none-any.whl
 ```
 
 ## Logowanie
