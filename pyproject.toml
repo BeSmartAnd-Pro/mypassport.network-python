@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mypassport.network-client"
+version = "0.1.0"
+description = "Flask/Authlib integration for mypassport.network"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["Authlib>=1.6.5,<2", "Flask>=3.1,<4", "requests>=2.32.5,<3"]
+
+[project.urls]
+Homepage = "https://github.com/BeSmartAnd-Pro/mypassport.network-python"
+Issues = "https://github.com/BeSmartAnd-Pro/mypassport.network-python/issues"
+
+[project.optional-dependencies]
+test = ["requests-mock>=1.12,<2"]
+
+[tool.setuptools.packages.find]
+include = ["mypassport*"]
+
+[tool.setuptools.package-data]
+mypassport = ["static/*.css", "static/*.png", "static/*.json"]

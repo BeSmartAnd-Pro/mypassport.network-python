@@ -1,0 +1,17 @@
+/vendor/
+/node_modules/
+/dist/
+/.venv/
+/build/
+/*.egg-info/
+**/__pycache__/
+/.phpunit.cache/
+/.phpcs_cache
+/.phpstan-cache/
+/.release/
+/composer.local.*
+/.env
+/.env.*
+.DS_Store
+.idea/
+/.pnpm-store/

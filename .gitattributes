@@ -1,0 +1,9 @@
+/.github export-ignore
+/tests export-ignore
+/test export-ignore
+/tools export-ignore
+/phpunit.xml.dist export-ignore
+/phpstan.neon export-ignore
+/composer.lock export-ignore
+/pnpm-lock.yaml export-ignore
+/.gitignore export-ignore

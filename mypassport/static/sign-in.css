@@ -1,0 +1,29 @@
+.mypassport-signin {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 48px;
+    max-width: 100%;
+    padding: 12px 18px;
+    border: 1px solid #c9d7d0;
+    border-radius: 8px;
+    background: #fff;
+    color: #173e33;
+    font: 600 14px/1.5 system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+}
+.mypassport-signin:hover { background: #f0f5f2; border-color: #8da99a; }
+.mypassport-signin:focus-visible { outline: 3px solid #789f8b; outline-offset: 3px; }
+.mypassport-signin:active { background: #e6eee9; }
+.mypassport-signin__logo { display: block; flex: 0 0 26px; width: 26px; height: 26px; object-fit: contain; }
+.mypassport-signin--dark { background: #174f42; color: #fff; border-color: #174f42; }
+.mypassport-signin--dark:hover { background: #103c32; border-color: #103c32; }
+.mypassport-signin--dark:active { background: #0c3028; }
+.mypassport-signin--dark .mypassport-signin__logo { filter: brightness(0) invert(1); }
+.mypassport-signin--full { display: flex; width: 100%; }
+
+.mypassport-signin--icon { width: 48px; height: 48px; padding: 10px; flex: 0 0 48px; }
